@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SAMITERRA – Protecting Land. Empowering People.</title>
 <meta name="claude:search" content="SAMITERRA is a land protection website for Bangladesh. Visitors browse features such as a digital land vault, smart land map and AI assistant, then sign in to a sample dashboard with land records, documents and dispute reports. Deep green, navy and gold SaaS look; English and Bengali. Uses sample data only.">
+<!-- PWA Additions Start -->
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<meta name="theme-color" content="#0a1730">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SAMITERRA">
+<!-- PWA Additions End -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Fraunces:wght@600;700&display=swap">
 <style>
 :root{--g:#0b3d2e;--g2:#16794a;--navy:#0a1730;--gold:#c9a24b;--bg:#f8f7f2;--tx:#14201b;--mut:#55655d;--card:#fff;--bd:#e3e6df;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -78,7 +86,8 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 <div class="row"><a class="btn gold" href="#services" data-t="explore">Explore Platform</a><button class="btn ghost" id="start" data-t="start">Get Started</button></div>
 <small>A Samiul Innovation</small>
 </div>
-<figure><img src="images/hero.jpg" alt="Founder and local community looking at a rural building and open land with a digital map overlay"></figure>
+<!-- Changed from hero.jpg to hero.svg -->
+<figure><img src="images/hero.svg" alt="Founder and local community looking at a rural building and open land with a digital map overlay"></figure>
 </div></section>
 
 <section class="s" id="about"><div class="wrap">
@@ -197,6 +206,17 @@ $("#lang").onclick=function(){lang=lang=="en"?"bn":"en";tr();route()};
 $("#burger").onclick=function(){$("#nav").classList.toggle("open")};
 $("#csend").onclick=function(){$("#cerr").textContent=$("#cn").value&&$("#cm").value?"Thank you. This preview does not send messages yet.":"Please fill in your name and message."};
 window.onhashchange=route;mapB($("#mapbox1"));chatB($("#chatbox1"));tr();route();
+</script>
+
+<!-- PWA Service Worker Registration -->
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch((err) => {
+        console.warn('Service Worker registration failed:', err);
+      });
+    });
+  }
 </script>
 </body>
 </html>
